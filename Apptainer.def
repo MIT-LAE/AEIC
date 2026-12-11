@@ -1,0 +1,51 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    org.opencontainers.image.title AEIC
+    org.opencontainers.image.description "Aviation Emissions Inventory Code"
+    org.opencontainers.image.source https://github.com/MIT-LAE/AEIC
+    edu.mit.lae.aeic.version 3.0.0
+
+%files
+    pyproject.toml /opt/aeic/pyproject.toml
+    uv.lock /opt/aeic/uv.lock
+    README.md /opt/aeic/README.md
+    LICENSE /opt/aeic/LICENSE
+    src /opt/aeic/src
+
+%post
+    set -eu
+
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        libgomp1 \
+        python3.12
+
+    curl -LsSf https://astral.sh/uv/0.9.17/install.sh \
+        | env UV_INSTALL_DIR=/usr/local/bin sh
+
+    cd /opt/aeic
+    uv sync \
+        --frozen \
+        --no-dev \
+        --python /usr/bin/python3.12
+
+    apt-get purge -y --auto-remove curl
+    apt-get clean
+    rm -rf /root/.cache/uv /var/lib/apt/lists/*
+
+%environment
+    export PATH="/opt/aeic/.venv/bin:$PATH"
+    export PYTHONUNBUFFERED=1
+
+%runscript
+    exec /opt/aeic/.venv/bin/aeic "$@"
+
+%test
+    /opt/aeic/.venv/bin/aeic --help >/dev/null
+    /opt/aeic/.venv/bin/python -c \
+        "from AEIC.config import Config; Config.load(); from AEIC.utils.airports import airport; assert airport('BOS') is not None"

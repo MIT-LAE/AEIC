@@ -196,3 +196,4 @@ src/AEIC/data/airports/*.csv
 
 # Merged AEIC trajectory stores
 *.aeic-store
+/aeic.sif

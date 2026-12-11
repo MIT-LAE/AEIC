@@ -78,3 +78,4 @@ id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,continent,iso_country
 9990242,CYKZ,closed,Buttonville Municipal Airport,43.862221,-79.370001,650,NA,CA,CA-ON,Markham / Toronto,no,CYKZ,YKZ,,,https://en.wikipedia.org/wiki/Buttonville_Municipal_Airport,closed 2023
 9990243,FMCN,small_airport,Iconi Airport,-11.7108,43.2439,33,AF,KM,KM-G,Moroni,no,FMCN,YVA,,,,
 9990244,ZLLL,large_airport,Lanzhou Zhongchuan International Airport,36.5152,103.62,6388,AS,CN,CN-62,Lanzhou,yes,ZLLL,ZGC,,,https://en.wikipedia.org/wiki/Lanzhou_Zhongchuan_International_Airport,historic IATA ZGC; current IATA LHW
+9990301,KH-0002,large_airport,Techo International Airport,11.359987,104.921272,20,AS,KH,KH-8,Phnom Penh (Boeng Khyang),yes,VDTI,KTI,,https://www.techoairport.com.kh/,https://en.wikipedia.org/wiki/Techo_International_Airport_(Cambodia),
