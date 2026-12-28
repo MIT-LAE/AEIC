@@ -21,7 +21,7 @@ from pathlib import Path
 import AEIC.trajectories.builders as tb
 from AEIC.config import Config, config
 from AEIC.emissions import compute_emissions
-from AEIC.missions import CountQuery, Database, Mission, Query
+from AEIC.missions import CountQuery, Database, Query
 from AEIC.performance.models import PerformanceModel
 from AEIC.trajectories.ground_track import GroundTrack
 from AEIC.types import Fuel
@@ -185,11 +185,7 @@ def simulate_slice(
             builder = builder_maker()
 
             # Retrieve all flights in this slice and simulate them one by one.
-            for flight in db(Query(limit=limit, offset=offset)):  # type: ignore
-                # Create a mission from the flight database result. (We fix
-                # the load factor here.)
-                mission = Mission.from_query_result(flight, load_factor=1.0)
-
+            for mission in db(Query(limit=limit, offset=offset)):  # type: ignore
                 # Fly the mission, catching exceptions.
                 try:
                     traj = builder.fly(perf, mission)
