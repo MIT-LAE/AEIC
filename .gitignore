@@ -196,3 +196,6 @@ src/AEIC/data/airports/*.csv
 
 # Merged AEIC trajectory stores
 *.aeic-store
+
+# NetCDF files written by the example scripts in notebooks/
+/notebooks/*.nc
